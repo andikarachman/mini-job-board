@@ -1,65 +1,32 @@
 'use client'
 
 import Link from 'next/link'
-import { useAuth } from '@/contexts/AuthContext'
-import { supabase } from '@/lib/supabase'
-import { Button } from '@/components/ui/Button'
-import { Briefcase, User, LogOut, Plus } from 'lucide-react'
+import { Briefcase, Sparkles } from 'lucide-react'
 
 export const Header = () => {
-  const { user, loading } = useAuth()
-
-  const handleSignOut = async () => {
-    await supabase.auth.signOut()
-  }
-
   return (
-    <header className="bg-white shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center space-x-2">
-            <Briefcase className="h-8 w-8 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">Mini Job Board</span>
+    <header className="bg-black/90 backdrop-blur-md shadow-lg border-b border-gray-800 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+        <div className="flex justify-between items-center h-14 sm:h-16">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group">
+            <div className="relative">
+              <Briefcase className="h-6 w-6 sm:h-8 sm:w-8 text-blue-400 transition-transform group-hover:scale-110" />
+              <Sparkles className="h-2 w-2 sm:h-3 sm:w-3 text-blue-300 absolute -top-1 -right-1 opacity-60" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-base sm:text-xl font-bold text-white tracking-tight">Product Careers</span>
+              <span className="text-xs text-gray-400 -mt-1 hidden sm:block">Premium PM Jobs</span>
+            </div>
           </Link>
           
-          <nav className="flex items-center space-x-4">
-            <Link href="/" className="text-gray-600 hover:text-gray-900">
+          <nav className="flex items-center">
+            <Link 
+              href="/" 
+              className="text-gray-300 hover:text-blue-400 font-medium text-xs sm:text-sm transition-colors duration-200 relative group"
+            >
               Browse Jobs
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-200 group-hover:w-full"></span>
             </Link>
-            
-            {!loading && (
-              <>
-                {user ? (
-                  <>
-                    <Link href="/post-job">
-                      <Button variant="outline" size="sm" className="flex items-center space-x-1">
-                        <Plus className="h-4 w-4" />
-                        <span>Post Job</span>
-                      </Button>
-                    </Link>
-                    <Link href="/dashboard">
-                      <Button variant="outline" size="sm" className="flex items-center space-x-1">
-                        <User className="h-4 w-4" />
-                        <span>Dashboard</span>
-                      </Button>
-                    </Link>
-                    <Button 
-                      onClick={handleSignOut}
-                      variant="outline" 
-                      size="sm"
-                      className="flex items-center space-x-1"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      <span>Sign Out</span>
-                    </Button>
-                  </>
-                ) : (
-                  <Link href="/auth">
-                    <Button size="sm">Sign In</Button>
-                  </Link>
-                )}
-              </>
-            )}
           </nav>
         </div>
       </div>
